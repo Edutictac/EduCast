@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.1.0-alpha2 — 2026-12-01
+
+- Corregidas las instrucciones de instalación para el nombre del archivo servido por GitHub.
+
 ## 0.1.0-alpha1 — 2026-12-01
 
 Primera versión pública experimental.
