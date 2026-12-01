@@ -1,0 +1,5 @@
+gui.py server.py usr/lib/educast/
+static usr/lib/educast/
+debian/launcher/educast usr/bin/
+debian/es.edutictac.EduCast.desktop usr/share/applications/
+debian/es.edutictac.EduCast.svg usr/share/icons/hicolor/scalable/apps/

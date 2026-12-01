@@ -1,0 +1,18 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: EduCast
+Source: https://github.com/Edutictac/EduCast
+
+Files: *
+Copyright: 2026 EduTicTac contributors
+License: AGPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed without any warranty; without even the implied
+ warranty of merchantability or fitness for a particular purpose.
+ .
+ The full license text is available at
+ https://www.gnu.org/licenses/agpl-3.0.html and in the source distribution's
+ LICENSE file.

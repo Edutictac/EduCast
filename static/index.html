@@ -1,0 +1,8 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EduCast</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main><h1>EduCast</h1><p id="status" role="status">Preparando…</p>
+<section id="sender" hidden><p>Elige la pantalla o ventana que deseas compartir. Mantén esta pestaña abierta.</p><label>Resolución máxima <select id="resolution"><option value="720">1280 × 720</option><option value="1080">1920 × 1080</option><option value="480">854 × 480</option></select></label> <label>Imágenes por segundo <select id="fps"><option>15</option><option>30</option><option>10</option></select></label><p><button id="start">Compartir pantalla</button> <button id="stop" disabled>Detener transmisión</button></p></section>
+<section id="viewer" hidden><form id="login"><label>PIN de seis cifras <input id="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off"></label> <button>Conectar</button></form><p><button id="fullscreen" hidden>Pantalla completa</button></p><video id="video" autoplay playsinline controls></video></section>
+<footer><p>EduCast es software libre bajo AGPL-3.0 o posterior, sin garantía. <a href="https://github.com/Edutictac/EduCast">Código fuente y licencia</a>.</p></footer>
+</main><script src="/static/app.js"></script></body></html>

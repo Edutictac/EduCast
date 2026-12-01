@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=EduCast
+Comment=Proyectar la pantalla en otro navegador
+Exec=educast
+Icon=es.edutictac.EduCast
+Categories=Network;Education;
+Terminal=false

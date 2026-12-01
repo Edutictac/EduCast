@@ -1,0 +1,17 @@
+Source: educast
+Section: net
+Priority: optional
+Maintainer: EduTicTac <noreply@github.com>
+Build-Depends: debhelper-compat (= 13), dh-python
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/Edutictac/EduCast
+
+Package: educast
+Architecture: all
+Depends: ${misc:Depends}, ${python3:Depends}, python3-aiohttp, python3-gi, python3-qrcode, gir1.2-gtk-4.0, gir1.2-adw-1
+Recommends: firefox-esr | firefox | chromium, xdg-desktop-portal-gnome, pipewire
+Description: experimental screen projection to a web browser
+ EduCast shares a Linux screen or window with one browser on a local network
+ using WebRTC. The sender uses a browser and the GNOME screen-sharing portal.
+ This alpha does not encrypt signalling and is suitable only for trusted networks.

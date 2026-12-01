@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+dist/
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/educast/
+debian/educast.debhelper.log
+debian/educast.substvars
