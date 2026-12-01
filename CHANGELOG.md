@@ -1,8 +1,8 @@
 # Registro de cambios
 
-## 0.1.0-alpha3 — 2026-12-02
+## 0.1.0-alpha3 — en desarrollo
 
-- Compatibilidad de la interfaz con GTK 4.6, incluido Ubuntu 22.04.
+- Preparación de compatibilidad con GTK 4.6; pendiente de validar.
 - Disponible mediante el repositorio APT de EduTicTac.
 
 ## 0.1.0-alpha2 — 2026-12-01

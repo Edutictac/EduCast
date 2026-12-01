@@ -19,11 +19,11 @@ sudo apt update
 sudo apt install educast
 ```
 
-También puedes descargar el DEB desde las [versiones publicadas](https://github.com/Edutictac/EduCast/releases) e instalarlo con `sudo apt install ./educast_0.1.0.alpha3_all.deb`.
+También puedes descargar el DEB desde las [versiones publicadas](https://github.com/Edutictac/EduCast/releases) e instalar el archivo descargado con `sudo apt install ./NOMBRE_DEL_ARCHIVO.deb`.
 
 Abre **EduCast** desde el menú de aplicaciones o ejecuta `educast`. Necesitas un navegador compatible y una sesión gráfica GNOME/Wayland con el portal y PipeWire activos. El paquete recomienda Firefox ESR y el portal de GNOME; Chromium también puede utilizarse. La proyección desde el paquete y el funcionamiento en LliureX todavía no se han validado.
 
-GitHub cambia `~` por `.` en el nombre del archivo descargado; la versión interna del paquete es `0.1.0~alpha3`. Para desinstalarlo: `sudo apt remove educast`.
+GitHub cambia `~` por `.` en el nombre del archivo descargado. Para desinstalarlo: `sudo apt remove educast`.
 
 ## Ejecución desde el código fuente en Debian
 
