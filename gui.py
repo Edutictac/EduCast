@@ -68,7 +68,11 @@ class Window(Adw.ApplicationWindow):
         self.panel.append(self.addresses)
         self.address_label = Gtk.Label(selectable=True, wrap=True, xalign=0)
         self.panel.append(self.address_label)
-        self.qr = Gtk.Picture(content_fit=Gtk.ContentFit.CONTAIN, height_request=200, can_shrink=True)
+        self.qr = Gtk.Picture(height_request=200, can_shrink=True)
+        if hasattr(Gtk, 'ContentFit'):
+            self.qr.set_content_fit(Gtk.ContentFit.CONTAIN)
+        else:
+            self.qr.set_keep_aspect_ratio(True)
         self.panel.append(self.qr)
         self.pin_label = Gtk.Label(selectable=True, xalign=0)
         self.pin_label.add_css_class('title-2')

@@ -12,15 +12,18 @@ GStreamer, `pipewiresrc` y `webrtcbin` son una alternativa para un futuro emisor
 
 ## Instalación del paquete DEB
 
-Descarga `educast_0.1.0.alpha2_all.deb` desde las [versiones publicadas](https://github.com/Edutictac/EduCast/releases) e instálalo en Debian con:
+Configura el repositorio siguiendo la [guía APT de EduTicTac](https://edutictac.es/repositoris.html). Después instala la versión alfa con:
 
 ```sh
-sudo apt install ./educast_0.1.0.alpha2_all.deb
+sudo apt update
+sudo apt install educast
 ```
 
-Abre **EduCast** desde el menú de aplicaciones o ejecuta `educast`. Necesitas un navegador compatible y una sesión gráfica GNOME/Wayland con el portal y PipeWire activos. El paquete recomienda Firefox ESR y el portal de GNOME; Chromium también puede utilizarse. Se ha comprobado la instalación, el arranque gráfico y la desinstalación en un contenedor Debian 13; la proyección desde el paquete y el funcionamiento en otras versiones de Debian o LliureX todavía no se han validado.
+También puedes descargar el DEB desde las [versiones publicadas](https://github.com/Edutictac/EduCast/releases) e instalarlo con `sudo apt install ./educast_0.1.0.alpha3_all.deb`.
 
-GitHub cambia `~` por `.` en el nombre del archivo descargado; la versión interna del paquete sigue siendo `0.1.0~alpha2`. Para desinstalarlo: `sudo apt remove educast`.
+Abre **EduCast** desde el menú de aplicaciones o ejecuta `educast`. Necesitas un navegador compatible y una sesión gráfica GNOME/Wayland con el portal y PipeWire activos. El paquete recomienda Firefox ESR y el portal de GNOME; Chromium también puede utilizarse. La proyección desde el paquete y el funcionamiento en LliureX todavía no se han validado.
+
+GitHub cambia `~` por `.` en el nombre del archivo descargado; la versión interna del paquete es `0.1.0~alpha3`. Para desinstalarlo: `sudo apt remove educast`.
 
 ## Ejecución desde el código fuente en Debian
 
