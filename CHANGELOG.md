@@ -1,22 +1,22 @@
-# Registro de cambios
+# Registre de canvis
 
-## 0.1.0-alpha3 — en desarrollo
+## 0.1.0-alpha3 — en desenvolupament
 
-- Preparación de compatibilidad con GTK 4.6; pendiente de validar.
-- Disponible mediante el repositorio APT de EduTicTac.
+- Preparació de la compatibilitat amb GTK 4.6; pendent de validar.
+- Disponible mitjançant el repositori APT d'EduTicTac.
 
 ## 0.1.0-alpha2 — 2026-12-01
 
-- Corregidas las instrucciones de instalación para el nombre del archivo servido por GitHub.
+- Corregides les instruccions d'instal·lació per al nom del fitxer servit per GitHub.
 
 ## 0.1.0-alpha1 — 2026-12-01
 
-Primera versión pública experimental.
+Primera versió pública experimental.
 
-- Captura de pantalla o ventana mediante navegador y portal de GNOME/Wayland.
-- Proyección mediante WebRTC a un navegador receptor, sin servidores STUN/TURN externos y con un receptor simultáneo.
-- Interfaz GTK4 para iniciar y detener sesiones, mostrar direcciones, QR y PIN.
-- Paquete DEB para Debian y acceso desde el menú de aplicaciones.
-- Código libre bajo AGPL-3.0 o posterior.
+- Captura de pantalla o finestra mitjançant el navegador i el portal de GNOME/Wayland.
+- Projecció mitjançant WebRTC a un navegador receptor, sense servidors STUN/TURN externs i amb un receptor simultani.
+- Interfície GTK4 per a iniciar i detindre sessions i mostrar adreces, QR i PIN.
+- Paquet DEB per a Debian i accés des del menú d'aplicacions.
+- Codi lliure sota AGPL-3.0 o posterior.
 
-Limitaciones: sin audio; PIN y señalización sin cifrar, solo aptos para redes de confianza; pendientes pruebas completas de navegadores, interfaz, redes de centros y LliureX.
+Limitacions: sense àudio; PIN i senyalització sense xifrar, només aptes per a xarxes de confiança; pendents les proves completes de navegadors, interfície i xarxes de centres.

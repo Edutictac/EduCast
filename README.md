@@ -1,65 +1,67 @@
-# EduCast — proyección de pantalla para Linux
+# EduCast — projecció de pantalla per a Linux
 
-EduCast permite proyectar la pantalla o una ventana de un equipo Linux en el navegador de otro dispositivo. La versión **0.1.0 alfa** es experimental: se ha probado con GNOME/Wayland en una red local y mediante Tailscale; aún faltan pruebas sistemáticas con Firefox y Chromium y en redes de centros. No requiere instalar nada en el receptor. No transmite audio.
+EduCast permet projectar la pantalla o una finestra d'un equip Linux en el navegador d'un altre dispositiu. La versió **0.1.0 alfa** és experimental: s'ha provat amb GNOME/Wayland en una xarxa local i mitjançant Tailscale; encara falten proves sistemàtiques amb Firefox i Chromium i en xarxes de centres. No cal instal·lar res en el receptor. No transmet àudio.
 
-**Seguridad:** usa esta versión solo en redes de confianza. El PIN y la señalización viajan sin cifrar; no expongas el puerto a Internet. Consulta [Red y seguridad](#red-y-seguridad).
+**Seguretat:** usa esta versió només en xarxes de confiança. El PIN i la senyalització viatgen sense xifrar; no exposes el port a Internet. Consulta [Xarxa i seguretat](#xarxa-i-seguretat).
 
-## Arquitectura y decisiones
+## Arquitectura i decisions
 
-En el emisor, Chromium o Firefox abierto en `127.0.0.1` solicita pantalla o ventana mediante `getDisplayMedia`. En GNOME Wayland, el navegador emplea XDG Desktop Portal y PipeWire y presenta el selector y la autorización del sistema. El navegador codifica y envía vídeo con WebRTC; el receptor lo reproduce en su navegador. Python y aiohttp sirven la página y transmiten la señalización por WebSocket. La conexión WebRTC utiliza únicamente candidatos locales, sin STUN ni TURN. La dirección del emisor usa localhost porque la captura web requiere un contexto seguro; la del receptor puede usar HTTP en la LAN porque solo reproduce vídeo.
+En l'emissor, Chromium o Firefox obert en `127.0.0.1` sol·licita la pantalla o una finestra mitjançant `getDisplayMedia`. En GNOME Wayland, el navegador utilitza XDG Desktop Portal i PipeWire i mostra el selector i l'autorització del sistema. El navegador codifica i envia vídeo amb WebRTC; el receptor el reproduïx en el seu navegador. Python i aiohttp servixen la pàgina i transmeten la senyalització per WebSocket. La connexió WebRTC utilitza únicament candidats locals, sense STUN ni TURN. L'adreça de l'emissor usa localhost perquè la captura web requerix un context segur; la del receptor pot usar HTTP en la xarxa local perquè només reproduïx vídeo.
 
-GStreamer, `pipewiresrc` y `webrtcbin` son una alternativa para un futuro emisor GTK4/Libadwaita sin navegador, pero requieren gestionar la sesión del portal, el descriptor PipeWire, SDP y los candidatos ICE. Antes de asumir esa complejidad hay que confirmar la captura y la interoperabilidad de esta prueba. La resolución y los fotogramas son preferencias que el navegador y la fuente pueden ajustar. La calidad depende del control de congestión de WebRTC.
+GStreamer, `pipewiresrc` i `webrtcbin` són una alternativa per a un futur emissor GTK4/Libadwaita sense navegador, però requerixen gestionar la sessió del portal, el descriptor PipeWire, SDP i els candidats ICE. Abans d'assumir eixa complexitat cal confirmar la captura i la interoperabilitat d'esta prova. La resolució i els fotogrames són preferències que el navegador i la font poden ajustar. La qualitat depén del control de congestió de WebRTC.
 
-## Instalación del paquete DEB
+## Instal·lació del paquet DEB
 
-Configura el repositorio siguiendo la [guía APT de EduTicTac](https://edutictac.es/repositoris.html). Después instala la versión alfa con:
+Configura el repositori seguint la [guia APT d'EduTicTac](https://edutictac.es/repositoris.html). Després instal·la la versió alfa amb:
 
 ```sh
 sudo apt update
 sudo apt install educast
 ```
 
-También puedes descargar el DEB desde las [versiones publicadas](https://github.com/Edutictac/EduCast/releases) e instalar el archivo descargado con `sudo apt install ./NOMBRE_DEL_ARCHIVO.deb`.
+També pots descarregar el DEB des de les [versions publicades](https://github.com/Edutictac/EduCast/releases) i instal·lar el fitxer descarregat amb `sudo apt install ./NOMBRE_DEL_ARCHIVO.deb`, substituint el marcador pel nom del fitxer.
 
-Abre **EduCast** desde el menú de aplicaciones o ejecuta `educast`. Necesitas un navegador compatible y una sesión gráfica GNOME/Wayland con el portal y PipeWire activos. El paquete recomienda Firefox ESR y el portal de GNOME; Chromium también puede utilizarse. La proyección desde el paquete y el funcionamiento en LliureX todavía no se han validado.
+Obri **EduCast** des del menú d'aplicacions o executa `educast`. Necessites un navegador compatible i una sessió gràfica GNOME/Wayland amb el portal i PipeWire actius. El paquet recomana Firefox ESR i el portal de GNOME; també es pot utilitzar Chromium. La projecció des del paquet i el funcionament en LliureX encara no s'han validat.
 
-GitHub cambia `~` por `.` en el nombre del archivo descargado. Para desinstalarlo: `sudo apt remove educast`.
+GitHub canvia `~` per `.` en el nom del fitxer descarregat. Per a desinstal·lar-lo: `sudo apt remove educast`.
 
-## Ejecución desde el código fuente en Debian
+## Execució des del codi font en Debian
 
 ```sh
 sudo apt install python3-aiohttp python3-gi python3-qrcode gir1.2-gtk-4.0 gir1.2-adw-1 firefox-esr xdg-desktop-portal xdg-desktop-portal-gnome pipewire
 /usr/bin/python3 gui.py
 ```
 
-También puede usarse Chromium, con soporte de captura Wayland/portal habilitado según su versión. Ejecuta el servidor **desde una sesión gráfica del usuario**, sin sudo. La selección de la pantalla sucede en el navegador; si no aparece el selector, revisa que el portal GNOME y PipeWire estén activos. No se necesita conexión a Internet.
+També es pot usar Chromium, amb el suport de captura Wayland/portal habilitat segons la seua versió. Executa el servidor **des d'una sessió gràfica de l'usuari**, sense sudo. La selecció de la pantalla té lloc en el navegador; si no apareix el selector, comprova que el portal GNOME i PipeWire estiguen actius. No cal connexió a Internet.
 
-1. Pulsa **Iniciar sesión**. Si el puerto 8765 ya está ocupado, detén la otra sesión antes de volver a intentarlo.
-2. Pulsa **Copiar dirección del emisor** y pégala en el navegador del portátil. Esta dirección contiene una clave privada: no la compartas. Pulsa «Compartir pantalla» y selecciona una pantalla o ventana en el diálogo del sistema.
-3. En el receptor, abre la dirección de la red compartida que muestra la ventana o escanea su QR; introduce el PIN. Elige la interfaz correcta: las interfaces virtuales o VPN pueden no ser accesibles. El receptor puede activar pantalla completa.
-4. Pulsa **Detener sesión** para cerrar las conexiones y detener la captura. El PIN cambia al iniciar otra sesión. También puedes detener solo la captura desde el navegador.
+La interfície actual està en castellà:
 
-La aplicación debe permanecer abierta mientras se comparte la pantalla. Admite un receptor simultáneo. Puedes recargar la pestaña del emisor durante la misma sesión: conserva su acceso mientras permanezca abierta. Si se reinicia la sesión, copia la nueva dirección de emisor.
+1. Prem **Iniciar sesión**. Si el port 8765 ja està ocupat, detín l'altra sessió abans de tornar-ho a intentar.
+2. Prem **Copiar dirección del emisor** i apega-la en el navegador del portàtil. Esta adreça conté una clau privada: no la compartisques. Prem «Compartir pantalla» i selecciona una pantalla o finestra en el diàleg del sistema.
+3. En el receptor, obri l'adreça de la xarxa compartida que mostra la finestra o escaneja el seu QR; introduïx el PIN. Tria la interfície correcta: les interfícies virtuals o VPN poden no ser accessibles. El receptor pot activar la pantalla completa.
+4. Prem **Detener sesión** per a tancar les connexions i detindre la captura. El PIN canvia en iniciar una altra sessió. També pots detindre només la captura des del navegador.
 
-## Construir el paquete
+L'aplicació ha de romandre oberta mentre es compartix la pantalla. Admet un receptor simultani. Pots recarregar la pestanya de l'emissor durant la mateixa sessió: conserva l'accés mentre la sessió estiga oberta. Si es reinicia la sessió, copia la nova adreça de l'emissor.
 
-En Debian, instala `debhelper`, `dh-python` y `dpkg-dev`, y ejecuta `dpkg-buildpackage -us -uc -b`. El paquete se crea en el directorio padre. Las pruebas de señalización se ejecutan con `/usr/bin/python3 tests/test_signalling.py` y requieren `python3-aiohttp`.
+## Construcció del paquet
 
-Como alternativa para depuración, `/usr/bin/python3 server.py` inicia únicamente el servidor en la terminal y acepta `--port`. La interfaz gráfica todavía usa el puerto 8765 y está solo en castellano.
+En Debian, instal·la `debhelper`, `dh-python` i `dpkg-dev`, i executa `dpkg-buildpackage -us -uc -b`. El paquet es crea en el directori pare. Les proves de senyalització s'executen amb `/usr/bin/python3 tests/test_signalling.py` i requerixen `python3-aiohttp`.
 
-## Red y seguridad
+Com a alternativa per a depuració, `/usr/bin/python3 server.py` inicia únicament el servidor en la terminal i accepta `--port`. La interfície gràfica encara usa el port 8765 i està només en castellà.
 
-Ambos equipos deben poder comunicarse directamente en la red local; algunas redes escolares aíslan clientes Wi-Fi o bloquean UDP. Permite el puerto TCP mostrado (8765 por defecto; `--port` permite cambiarlo) y tráfico UDP entre ambos equipos. Prueba otra red si la página carga pero el vídeo no llega. El servidor escucha en todas las interfaces IPv4; verifica cuáles son apropiadas antes de usarlo.
+## Xarxa i seguretat
 
-El PIN de seis cifras se genera con un generador seguro por sesión y limita a 20 los intentos fallidos globales. No obstante, la página y la señalización usan HTTP/WS sin cifrar: **el PIN y la señalización son visibles para quien pueda observar el tráfico de la red**. WebRTC cifra el vídeo, pero sin autenticación de la señalización frente a un atacante activo no se garantiza la identidad del extremo. Esta prueba solo debe usarse en una red local de confianza. No expongas el puerto a Internet. Un límite global también permite que un tercero bloquee los accesos hasta reiniciar. No es una solución de seguridad para redes hostiles.
+Els dos equips han de poder comunicar-se directament en la xarxa local; algunes xarxes escolars aïllen els clients Wi-Fi o bloquegen UDP. Permet el port TCP indicat (8765 per defecte; `--port` permet canviar-lo) i el trànsit UDP entre els dos equips. Prova una altra xarxa si la pàgina carrega però el vídeo no arriba. El servidor escolta en totes les interfícies IPv4; comprova quines són apropiades abans d'usar-lo.
 
-## Comprobaciones pendientes
+El PIN de sis xifres es genera amb un generador segur per sessió i limita a 20 els intents fallits globals. No obstant això, la pàgina i la senyalització usen HTTP/WS sense xifrar: **el PIN i la senyalització són visibles per a qui puga observar el trànsit de la xarxa**. WebRTC xifra el vídeo, però sense autenticació de la senyalització davant d'un atacant actiu no es garantix la identitat de l'altre extrem. Esta prova només s'ha d'usar en una xarxa local de confiança. No exposes el port a Internet. Un límit global també permet que una tercera persona bloquege els accessos fins a reiniciar. No és una solució de seguretat per a xarxes hostils.
 
-- En Debian 13 con GNOME/Wayland, comprobar por separado pantalla y ventana y que al detener se revoca la captura.
-- Desde otro equipo LliureX, probar recepción con Firefox y Chromium, pantalla completa, reconexión y bloqueo entre clientes de la red.
-- Medir latencia y CPU en distintas resoluciones, velocidades y redes reales.
-- Probar la interfaz GTK4/Libadwaita y el QR con el receptor real. Añadir traducciones castellano/valenciano/inglés, controles de calidad y paquete DEB. El prototipo actual está en castellano.
+## Comprovacions pendents
 
-## Licencia y código fuente
+- En Debian 13 amb GNOME/Wayland, comprovar per separat pantalla i finestra i que, en detindre la sessió, es revoca la captura.
+- Des d'un altre equip, provar la recepció amb Firefox i Chromium, la pantalla completa, la reconnexió i el bloqueig entre clients de la xarxa.
+- Mesurar la latència i l'ús de CPU amb diferents resolucions, velocitats i xarxes reals.
+- Provar la interfície GTK4/Libadwaita i el QR amb un receptor real. Afegir traduccions al valencià i a l'anglés i controls de qualitat. El prototip actual està en castellà.
 
-EduCast es software libre bajo la [GNU AGPL versión 3 o posterior](LICENSE), sin garantía. El código fuente está disponible en [github.com/Edutictac/EduCast](https://github.com/Edutictac/EduCast).
+## Llicència i codi font
+
+EduCast és programari lliure sota la [GNU AGPL versió 3 o posterior](LICENSE), sense garantia. El codi font està disponible en [github.com/Edutictac/EduCast](https://github.com/Edutictac/EduCast).
